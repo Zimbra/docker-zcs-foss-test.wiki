@@ -3,7 +3,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [S] Enable Admin access via the Proxy
 * [G] Disable max imap/pop3 max error limits.
 * [S] Install `zimbra-logger` package
-* [S] Enable `sshd` on ???
+* [S] Enable `sshd` on mailbox & proxy
 * [G,S] `STAF` must be installed and configured on the following service nodes:
     * Mailbox
     * MTA

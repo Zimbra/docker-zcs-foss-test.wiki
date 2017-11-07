@@ -15,6 +15,8 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [S] If necessary, update `/etc/resolv.conf`
     * [TODO] On which services nodes?  What was the issue here?
 * [G] `admin` account password must be `test123`
+* [G] Disable setting that prevents users from writing to current terminal device
+* [G] Symlink `/usr/bin/env` -> `bin/env`
 
 ### Admin access via the Proxy
 
@@ -86,5 +88,15 @@ On mailbox:
 ### Enable local mail delivery
 
     zmprov mcf zimbraMtaLmtpHostLookup native
+
+### Disable setting that prevents users from writing to current terminal device
+
+    sed -i.bak 's/^mesg/# mesg/' /root/.profile
+
+### Symlink `/usr/bin/env` -> `bin/env`
+
+    ln -s /usr/bin/env /bin/env
+
+
 
 

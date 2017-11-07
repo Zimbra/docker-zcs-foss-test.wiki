@@ -19,7 +19,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [G] Disable setting that prevents users from writing to current terminal device
 * [G] Symlink `/usr/bin/env` -> `bin/env`
 * [G] Currently Genesis requires that the `zmhostname` of the Proxy service be the _same as_ the default domain name
-** [TODO] Fix this!
+    * [TODO] Fix this!
 
 ### Admin access via the Proxy
 

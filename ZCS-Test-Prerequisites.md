@@ -14,6 +14,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [S] Run `zmupdateauth` on all service nodes
 * [S] If necessary, update `/etc/resolv.conf`
 ** [TODO] On which services nodes?  What was the issue here?
+* [G] `admin` account password must be `test123`
 
 ### Admin access via the Proxy
 

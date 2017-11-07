@@ -13,7 +13,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [S,G] Enable local mail delivery
 * [S] Run `zmupdateauth` on all service nodes
 * [S] If necessary, update `/etc/resolv.conf`
-    * [TODO] On which services nodes?  What was the issue here?
+    * Ensure `localhost` is mapped to `127.0.0.1`
 * [G] `admin` account password must be `test123`
 * [G] Disable setting that prevents users from writing to current terminal device
 * [G] Symlink `/usr/bin/env` -> `bin/env`

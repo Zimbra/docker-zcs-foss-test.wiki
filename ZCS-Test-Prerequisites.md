@@ -5,9 +5,9 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [S] Install `zimbra-logger` package
 * [S] Enable `sshd` on ???
 * [G,S] `STAF` must be installed and configured on the following service nodes:
-** Mailbox
-** MTA
-** Proxy
+    * Mailbox
+    * MTA
+    * Proxy
 * [S] Allow unauthenticated PINGs on mailbox
 * [G] Require Pacific Timezone
 * [S,G] Enable local mail delivery

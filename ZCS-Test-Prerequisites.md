@@ -1,0 +1,89 @@
+The following covers all ZCS prerequisites required to run the _SOAP Harness SanityTest_ and _Genesis_ tests.
+
+* [S] Enable Admin access via the Proxy
+* [G] Disable max imap/pop3 max error limits.
+* [S] Install `zimbra-logger` package
+* [S] Enable `sshd` on ???
+* [G,S] `STAF` must be installed and configured on the following service nodes:
+** Mailbox
+** MTA
+** Proxy
+* [S] Allow unauthenticated PINGs on mailbox
+* [G] Require Pacific Timezone
+* [S,G] Enable local mail delivery
+* [S] Run `zmupdateauth` on all service nodes
+* [S] If necessary, update `/etc/resolv.conf`
+** [TODO] On which services nodes?  What was the issue here?
+
+### Admin access via the Proxy
+
+On proxy:
+
+    sudo -i -u zimbra /opt/zimbra/libexec/zmproxyconfig -e -w -C -H ${ZIMBRA_HOST_NAME}
+
+### Disable max imap/pop3 max error limits
+
+On mailbox:
+
+    sudo -i -u zimbra zmlocalconfig -e imap_max_consecutive_error=0 pop3_max_consecutive_error=0
+
+### sshd
+
+    apt-get install openssh-server
+    service ssh start
+
+### STAF
+#### Installation
+
+    # ************************************************************************
+    # Install STAF to /usr/local/staf
+    #
+    # Add the STAF libraries to the END of the list of places where libraries are searched
+    # Some of the libraries included with STAF are wonky and will bork normal commands
+    # if they are loaded first.
+    # ************************************************************************
+    RUN curl -L -o /tmp/staf-setup.bin 'http://downloads.sourceforge.net/project/staf/staf/V3.4.26/STAF3426-setup-linux-amd64-NoJVM.bin' && \
+        chmod +x /tmp/staf-setup.bin && \
+        /tmp/staf-setup.bin -i silent \
+           -DACCEPT_LICENSE=1 \
+           -DCHOSEN_INSTALL_SET=Custom \
+           -DCHOSEN_INSTALL_FEATURE_LIST=STAF,ExtSvcs,Langs,Codepage && \
+        rm /tmp/staf-setup.bin && \
+        echo /usr/local/staf/lib > /etc/ld.so.conf.d/zzz-staf.conf && \
+        ldconfig
+
+#### Startup
+
+    export PATH=/usr/local/staf/bin:$PATH
+    # NOTE: will see this error if you are watching the logs:
+    #       STAFProcess::processMonitorThread: Error opening /dev/tty, errno: 6
+    # That is OK. See: http://staf.sourceforge.net/current2x/STAFFAQ.htm#d0e332
+    /usr/local/staf/startSTAFProc.sh >/opt/zimbra/log/staf.log 2>&1 &
+    sleep ${SLEEP_SECS}
+    STAF local service add service LOG LIBRARY STAFLog
+    STAF local TRUST SET MACHINE '*' LEVEL 5
+
+### Allow unauthenticated PINGs on mailbox
+
+    sudo -i -u zimbra zmlocalconfig -e allow_unauthed_ping=true
+    sudo -i -u zimbra zmmailboxdctl restart
+
+### Require Pacific Timezone
+    TZDATA_AREA=US
+    TZDATA_ZONE=Pacific
+    TIME_ZONE_ID=PDT
+
+    rm -f /etc/timezone /etc/localtime
+    echo "tzdata tzdata/Areas select ${TZDATA_AREA}" > /tmp/tzdata.txt
+    echo "tzdata tzdata/Zones/${TZDATA_AREA} select ${TZDATA_ZONE}" >> /tmp/tzdata.txt
+    export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true && \
+        debconf-set-selections /tmp/tzdata.txt && \
+        sudo dpkg-reconfigure -f noninteractive tzdata
+
+    zmprov mc default zimbraPrefTimeZoneId $TIME_ZONE_ID
+
+### Enable local mail delivery
+
+    zmprov mcf zimbraMtaLmtpHostLookup native
+
+

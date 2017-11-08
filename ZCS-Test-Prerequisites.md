@@ -9,7 +9,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
     * MTA
     * Proxy
 * [S] Allow unauthenticated PINGs on mailbox
-* [S,G?] Require Pacific Timezone
+* [S,G?] Require `America/Los_Angeles` Timezone config
 * [S,G] Enable local mail delivery
 * [S] Run `zmupdateauthkeys` on all service nodes
 * [S] If necessary, update `/etc/resolv.conf`
@@ -74,10 +74,10 @@ On mailbox:
     sudo -i -u zimbra zmlocalconfig -e allow_unauthed_ping=true
     sudo -i -u zimbra zmmailboxdctl restart
 
-### Require Pacific Timezone
+### Require `America/Los_Angeles` Timezone config
     TZDATA_AREA=US
     TZDATA_ZONE=Pacific
-    TIME_ZONE_ID=PDT
+    TIME_ZONE_ID=America/Los_Angeles
 
     rm -f /etc/timezone /etc/localtime
     echo "tzdata tzdata/Areas select ${TZDATA_AREA}" > /tmp/tzdata.txt

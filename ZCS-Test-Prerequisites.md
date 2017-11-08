@@ -9,7 +9,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
     * MTA
     * Proxy
 * [S] Allow unauthenticated PINGs on mailbox
-* [G] Require Pacific Timezone
+* [S,G?] Require Pacific Timezone
 * [S,G] Enable local mail delivery
 * [S] Run `zmupdateauthkeys` on all service nodes
 * [S] If necessary, update `/etc/resolv.conf`

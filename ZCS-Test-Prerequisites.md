@@ -11,7 +11,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [S] Allow unauthenticated PINGs on mailbox
 * [G] Require Pacific Timezone
 * [S,G] Enable local mail delivery
-* [S] Run `zmupdateauth` on all service nodes
+* [S] Run `zmupdateauth` on all service nodes (TODO -?)
 * [S] If necessary, update `/etc/resolv.conf`
     * Ensure `localhost` is mapped to `127.0.0.1`
     * [TODO] Validate this. It does not seem correct.

@@ -5,7 +5,8 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [S] Install `zimbra-logger` package
     * **Note:** `zimbra-logger`, if used should be installed on only _one_ mailbox server.  See [this page](https://zimbra.github.io/installguides/latest/multi.html#_install_zimbra_mailbox_services) for details.  Accordingly, we should _not_ deploy this in an HA cluster with stateless mailbox servers.
     * [TODO] Disable tests that rely on `zimbra-logger` being installed.
-* [S] Enable `sshd` on mailbox, proxy, & mta
+* [S] Enable `sshd` on mailbox, proxy & mta [MTA added 2018-01-16]
+* [S] Enable `zimbra-spell` on mailbox node [Added 2018-01-16]
 * [G,S] `STAF` must be installed and configured on the following service nodes:
     * Mailbox
     * MTA
@@ -23,6 +24,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [G] Symlink `/usr/bin/env` -> `bin/env`
 * [G] Currently Genesis requires that the `zmhostname` of the Proxy service be the _same as_ the default domain name
     * [TODO] Fix this!
+* [S] [TODO] Investigate best way to enable SOAP test harness test `GenCSRRequest_sanity.xml`
 
 ### Admin access via the Proxy
 

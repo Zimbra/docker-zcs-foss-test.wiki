@@ -5,7 +5,7 @@ The following covers all ZCS prerequisites required to run the _SOAP Harness San
 * [S] Install `zimbra-logger` package
     * **Note:** `zimbra-logger`, if used should be installed on only _one_ mailbox server.  See [this page](https://zimbra.github.io/installguides/latest/multi.html#_install_zimbra_mailbox_services) for details.  Accordingly, we should _not_ deploy this in an HA cluster with stateless mailbox servers.
     * [TODO] Disable tests that rely on `zimbra-logger` being installed.
-* [S] Enable `sshd` on mailbox & proxy
+* [S] Enable `sshd` on mailbox, proxy, & mta
 * [G,S] `STAF` must be installed and configured on the following service nodes:
     * Mailbox
     * MTA
